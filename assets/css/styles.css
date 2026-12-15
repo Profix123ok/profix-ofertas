@@ -1,0 +1,104 @@
+@font-face{font-family:Manrope;src:url(../fonts/manrope.woff2);font-weight:200 800;font-display:swap}
+:root{
+  --bg:#080C0A;--panel:#101713;--green:#00E676;--deep:#00B85C;
+  --white:#F5F7F6;--gray:#9CA3AF;--line:#ffffff19;color-scheme:dark
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);font:500 14px/1.55 Manrope,sans-serif;
+  text-align:center;padding:calc(30px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))
+}
+.sky{position:absolute;inset:0 0 auto;height:780px;z-index:-1;overflow:hidden;
+ background:radial-gradient(ellipse 60% 60% at 50% 0%,#00b85c20,transparent),
+ radial-gradient(ellipse 85% 40% at center,#080c0a 45%,transparent),radial-gradient(#44ff9933 .8px,transparent 1px) center/24px 24px;
+ mask-image:linear-gradient(black 70%,transparent)}
+.sky:before,.sky:after{content:"";position:absolute;top:70px;width:40%;height:500px;left:-8%;
+ background:url(../images/wave.svg) left center/100% auto no-repeat,radial-gradient(ellipse at left,#00e67622,transparent 65%);
+ mask-image:linear-gradient(90deg,black,transparent)}
+.sky:after{left:auto;right:-8%;transform:scaleX(-1)}
+header,footer,nav{color:var(--gray)}
+header{font-size:12px;animation:rise .5s both}
+.brand,.pill,li,button,nav,#selected,.action,.logo,.arrow{display:flex;align-items:center;justify-content:center;gap:9px}
+.brand{gap:0;color:white;font-size:29px;letter-spacing:-1.5px;font-weight:800}
+.brand img{margin-right:9px;width:1.34em}
+.brand span,h1 span,li i,.pill,#share i{color:var(--green)}
+main{margin:34px auto 42px;max-width:920px}
+section{animation:rise .35s both}
+i{display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.pill{width:fit-content;margin:auto;font-size:12px;font-weight:700;background:#00e6760d;border:1px solid #00e67640;padding:6px 14px;border-radius:50px}
+h1,h2,strong{line-height:1.15;letter-spacing:-.04em}
+h1{margin:18px auto 16px;font-size:clamp(30px,9vw,54px);outline:none;letter-spacing:-.055em}
+h1 span{display:block}
+section p{color:#bbc2be;max-width:620px;margin:auto;font-size:15px;line-height:1.65}
+ul{list-style:none;padding:0;margin:22px auto 36px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;color:#d1d9d4;font-size:12px}
+li{gap:6px}
+li:nth-child(2){order:1;width:100%}
+h2{font-size:20px;margin:0 auto 20px;text-wrap:balance;line-height:1.35}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;text-decoration:none;border:none;padding:0;transition:.22s;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+.whatsapp{--accent:#25D366}
+.telegram{--accent:#229ED9;--delay:90ms}
+#choices,#list{display:grid;gap:14px;margin:auto;max-width:520px}
+.card{
+  --tint:var(--accent);
+  display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:13px;
+  text-align:left;padding:21px 16px;font-size:13px;border-radius:20px;color:#c4cdc9;
+  border:1px solid var(--line);border-color:color-mix(in srgb,var(--tint) 40%,var(--bg));
+  background:var(--panel);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--tint) 16%,#09100d),color-mix(in srgb,var(--tint) 4%,#0d1110));
+  box-shadow:inset 0 1px #ffffff08,0 10px 30px #0002;
+  animation:rise .45s var(--delay,0ms) backwards
+}
+strong{display:block;color:white;font-size:21px;font-weight:800;margin-bottom:6px}
+.logo{width:50px;aspect-ratio:1;border-radius:50%;background:white;overflow:hidden}
+.logo i{width:102%;height:102%;color:var(--accent)}
+.whatsapp .logo{background:linear-gradient(#37e879,#11b954)}
+.whatsapp .logo i{width:62%;height:62%;color:white}
+.arrow{width:32px;height:32px;border-radius:50%;background:#ffffff09;color:var(--accent);border:1px solid #ffffff16;transition:.25s}
+#share{font-weight:650;margin:28px auto 0;border:1px solid var(--line);background:#ffffff04;font-size:13px;border-radius:30px;padding:0 21px;gap:11px}
+#share i{width:16px}
+footer{border-top:1px solid var(--line);padding-top:22px;font-size:12px;max-width:920px;margin:auto}
+footer b{color:#dde4e0}
+footer p{margin:12px auto 0;max-width:700px;font-size:11px}
+[role=status]:not(:empty){position:fixed;bottom:10%;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:30px;background:var(--green);color:var(--bg);font-weight:800}
+nav{justify-content:space-between;font-size:13px}
+#selected{margin:0;font-size:16px}
+#selected .logo{width:26px}
+#list{margin-top:25px}
+#list .card{--tint:var(--category);grid-template-columns:auto 1fr;padding:16px}
+#list strong{font-size:18px}
+.card>i{color:var(--category);width:28px;height:28px}
+.action{grid-column:2;justify-self:start;font-weight:800;background:var(--accent);color:#040806;border-radius:12px;padding:11px 14px;min-height:44px}
+@media(hover:hover){
+ .card:hover,#share:hover{transform:translateY(-3px);border-color:var(--tint,var(--green));box-shadow:0 8px 32px color-mix(in srgb,var(--tint,var(--green)) 12%,transparent)}
+ .card:hover .arrow{transform:translateX(4px)}
+ #back:hover{color:white}
+}
+button:active,.card:active{transform:scale(.975)}
+@media(min-width:740px){
+ body{padding-top:clamp(32px,5vh,65px)}
+ .brand{font-size:34px}
+ header{font-size:13px}
+ main{margin:clamp(38px,6vh,74px) auto}
+ .pill{font-size:13px}
+ h1{font-size:clamp(44px,6vw,66px);margin:20px auto}
+ h1 span{display:inline}
+ section p{font-size:17px}
+ ul{margin:26px auto clamp(44px,6vh,70px);font-size:14px;gap:0}
+ li:nth-child(2){order:0;width:auto}
+ li+li:before{content:"";height:15px;width:1px;background:#ffffff30;margin:0 15px 0 21px}
+ h2{font-size:25px;margin-bottom:24px}
+ #choices{grid-template-columns:1fr 1fr;max-width:900px;gap:22px}
+ .card{padding:30px clamp(18px,2vw,30px);font-size:15px;gap:18px;border-radius:24px;min-height:158px}
+ strong{font-size:26px;margin-bottom:8px}
+ .logo{width:clamp(54px,6vw,72px);box-shadow:0 0 38px color-mix(in srgb,var(--accent) 23%,transparent)}
+ .arrow{width:42px;height:42px}
+ .arrow i{width:22px;height:22px}
+ #share{font-size:14px;margin-top:34px;min-height:48px}
+ #offers h1{font-size:46px}
+ #list,nav{max-width:800px;margin-inline:auto}
+ #list .card{grid-template-columns:auto 1fr auto;min-height:100px;padding:18px 24px;font-size:14px}
+ .action{grid-column:3}
+}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

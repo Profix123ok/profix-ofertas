@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ProFix Ofertas | Promoções, Descontos e Cupons</title>
+  <meta name="description" content="Economize com a ProFix Ofertas. Entre gratuitamente em nossos grupos de promoções no WhatsApp e Telegram e encontre oportunidades em tecnologia, moda, esportes e muito mais.">
+  <meta name="theme-color" content="#080C0A">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="ProFix Ofertas | Promoções, Descontos e Cupons">
+  <meta property="og:description" content="Receba ofertas e cupons gratuitamente no WhatsApp ou Telegram.">
+  <meta property="og:image" content="./assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./assets/images/og-image.png">
+  <link rel="icon" href="./assets/images/favicon.svg">
+  <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><img src="./assets/images/logo.svg" alt="" width="44" height="43">ProFix&nbsp;<span>Ofertas</span></div>
+    Uma iniciativa ProFix Computadores
+  </header>
+  <main>
+    <section id="home">
+      <div class="pill"><i style="--icon:url(../icons/ticket-percent.svg)"></i>Ofertas, cupons e oportunidades</div>
+      <h1 tabindex="-1">Pague menos. <span>Compre melhor.</span></h1>
+      <p>Encontre promoções, descontos e oportunidades de compra em um só lugar. Escolha onde deseja receber nossas ofertas e aproveite!</p>
+      <ul>
+        <li><i style="--icon:url(../icons/circle-check.svg)"></i>Acesso gratuito</li>
+        <li><i style="--icon:url(../icons/store.svg)"></i>Ofertas de diferentes marketplaces</li>
+        <li><i style="--icon:url(../icons/shield-check.svg)"></i>Sem compromisso</li>
+      </ul>
+      <h2>Onde você prefere receber promoções?</h2>
+      <div id="choices"></div>
+      <noscript>Ative o JavaScript para escolher uma comunidade.</noscript>
+    </section>
+    <section id="offers" hidden>
+      <nav><button id="back"><i style="--icon:url(../icons/arrow-left.svg)"></i>Voltar</button>
+        <strong id="selected"></strong><small>Etapa 2 de 2</small>
+      </nav>
+      <h1 tabindex="-1">Escolha suas <span>ofertas favoritas</span></h1>
+      <p>Entre gratuitamente nas comunidades que combinam com você.</p>
+      <div id="list"></div>
+    </section>
+    <button id="share"><i style="--icon:url(../icons/share-2.svg)"></i>Compartilhar ProFix Ofertas</button>
+    <div role="status"></div>
+  </main>
+  <footer>
+    <b>ProFix Ofertas</b> · Uma iniciativa ProFix Computadores
+    <div>© <span id="year"></span> Todos os direitos reservados.</div>
+    <p>A ProFix Ofertas pode receber comissões por compras realizadas através de links de afiliados, sem custo adicional para você. Preços, disponibilidade e condições das ofertas podem sofrer alterações.</p>
+  </footer>
+</body>
+</html>

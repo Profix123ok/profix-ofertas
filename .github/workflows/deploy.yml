@@ -1,0 +1,44 @@
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Preparar metadados públicos
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir public
+          cp -r assets .nojekyll public/
+          python3 - <<'PY'
+          import os, pathlib, html
+          base = html.escape(os.environ['BASE'].rstrip('/') + '/')
+          source = pathlib.Path('index.html').read_text()
+          source = source.replace('./assets/images/og-image.png', base + 'assets/images/og-image.png')
+          meta = f'<meta property="og:url" content="{base}"><link rel="canonical" href="{base}">'
+          pathlib.Path('public/index.html').write_text(source.replace('</head>', meta + '</head>'))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy
