@@ -22,7 +22,7 @@ function render(initial = false) {
     const platform = platforms[key];
     $('#offers').className = key;
     $('#selected').innerHTML = logo(key) + platform.name;
-    $('#list').innerHTML = categories.map((item, index) => `
+    $('#list').innerHTML = categories.filter(item => item[key]).map((item, index) => `
       <a class="card" href="${item[key]}" target="_blank" rel="noopener noreferrer"
          style="--delay:${index * 50}ms;--category:${item.color}">
         ${icon(item.icon)}

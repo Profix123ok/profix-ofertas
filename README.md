@@ -9,7 +9,7 @@ Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e ab
 ## Manutenção
 
 - Em `assets/js/config.js`, edite os campos `whatsapp` e `telegram` da categoria desejada. Use URLs HTTPS completas e conteúdo de confiança, pois a configuração é incorporada ao HTML.
-- Para adicionar uma categoria, duplique um objeto de `categories`, atualize os textos, a cor e os dois destinos. Coloque o ícone monocromático em `assets/icons` e informe o nome sem a extensão SVG em `icon`.
+- Para adicionar uma categoria, duplique um objeto de `categories`, atualize os textos, a cor e os destinos disponíveis. Omita o campo da plataforma que ainda não tem convite. Coloque o ícone monocromático em `assets/icons` e informe o nome sem a extensão SVG em `icon`.
 - Para incluir uma plataforma, adicione uma entrada em `platforms`, um destino com a mesma chave em cada categoria, o SVG correspondente e uma classe com a cor `--accent` no CSS.
 - Altere as variáveis de `:root` e as cores das plataformas em `assets/css/styles.css`. Confira o contraste após mudar as cores.
 - Substitua o símbolo em `assets/images/logo.svg` e o favicon em `assets/images/favicon.svg`. O texto da marca está no cabeçalho de `index.html`.

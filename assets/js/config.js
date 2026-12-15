@@ -33,5 +33,10 @@ const categories = [
     description: 'Processadores, placas de vídeo, SSDs, memórias e componentes para computadores.',
     whatsapp: 'https://chat.whatsapp.com/HKT5j0sDR0xGkr1ujxuTYp',
     telegram: 'https://t.me/profixhardwarebarato'
+  },
+  {
+    title: 'Comércio', icon: 'store', color: '#ffcf70',
+    description: 'Equipamentos, acessórios e soluções para o dia a dia do seu negócio.',
+    whatsapp: 'https://chat.whatsapp.com/DmgpoLfHeap9gDITFghOJZ'
   }
 ];
